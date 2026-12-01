@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+/* App root matches the light panels on overscroll */
+body {
+  /* The typography build pass scales this base without changing rem spacing. */
+  font-size: 1rem;
+  background: #ffffff;
+  color: #3f3f46;
+}
+
+/* Thin scrollbars */
+.scroll-dark::-webkit-scrollbar,
+.scroll-paper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-dark::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 4px;
+}
+.scroll-paper::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 4px;
+}
+.scroll-dark::-webkit-scrollbar-track,
+.scroll-paper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Message entry: subtle, user-triggered */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.msg-enter {
+  animation: fadeUp 0.18s ease-out;
+}
+
+/* Live pipeline step */
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.step-live-dot {
+  animation: pulseDot 1.1s ease-in-out infinite;
+}
+
+/* Memory store hit flash */
+@keyframes flashRow {
+  0% {
+    background: rgba(113, 113, 122, 0.16);
+  }
+  100% {
+    background: transparent;
+  }
+}
+.flash-row {
+  animation: flashRow 0.9s ease-out;
+}
+
+/* Streaming caret */
+@keyframes caretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.stream-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #71717a;
+  margin-left: 2px;
+  vertical-align: -2px;
+  animation: caretBlink 0.8s step-end infinite;
+}
+
+/* Progress of an operation whose length is unknown */
+@keyframes progressMoving {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.progress-moving {
+  animation: progressMoving 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msg-enter,
+  .step-live-dot,
+  .flash-row,
+  .stream-caret,
+  .progress-moving {
+    animation: none;
+  }
+}
+
+/* A quiet desktop surface; keep the console's own Geist typography. */
+::selection { background: #e4e4e7; color: #27272a; }
+button, a, input, summary { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid #71717a; outline-offset: 3px; }

@@ -1,0 +1,46 @@
+# IMAGO Python dependencies (Python >= 3.12)
+# For GPU acceleration, install a PyTorch build matching your CUDA driver first:
+#   https://pytorch.org/get-started/locally/
+
+# Build & C++17 HSGM matcher extension (src/hsgm -> mira_mem._hsgm)
+setuptools>=68,<82
+pybind11>=2.13,<4
+
+# Core multimodal graph memory, vector indexing, HTTP client & evaluation
+numpy>=1.26,<3
+Pillow>=10
+httpx>=0.27
+faiss-cpu>=1.8,<2
+nltk>=3.9,<4
+
+# Deep learning, ECHO community search & multimodal embeddings (Long-CLIP-B / Qwen3-VL)
+torch>=2.7
+torchvision>=0.22
+ftfy==6.1.1
+regex>=2024
+einops>=0.8
+transformers>=4.57
+accelerate>=1.0
+qwen-vl-utils>=0.0.14
+
+# SAM3 multi-granularity visual segmentation (src/mira_mem/vision.py)
+https://codeload.github.com/facebookresearch/sam3/zip/0570b3a5be9c4e694f23d85232fb55f4a6f1f7fc
+psutil>=5.9
+decord>=0.6
+scipy>=1.11
+pycocotools>=2.0
+
+# Unified baseline gateway & Omni-SimpleMem adapter (src/baselines/)
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.0
+openai>=1.50
+PyYAML>=6.0
+requests>=2.31
+rank-bm25>=0.2.2
+tqdm>=4.66
+
+# Note: Optional isolated baseline adapters (MMA, M2A, VisualMem + MemOS) use
+# pinned submodules under third_party/ and can be installed into dedicated
+# virtual environments under .venvs/{mma,m2a,visualmem} following each
+# submodule's own requirements file to avoid version conflicts.

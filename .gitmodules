@@ -1,0 +1,16 @@
+[submodule "third_party/SimpleMem"]
+	path = third_party/SimpleMem
+	url = https://github.com/aiming-lab/SimpleMem.git
+	branch = main
+[submodule "third_party/MMA"]
+	path = third_party/MMA
+	url = https://github.com/AIGeeksGroup/MMA
+[submodule "third_party/M2A"]
+	path = third_party/M2A
+	url = https://github.com/Little-Fridge/M2A
+[submodule "third_party/VisualMem"]
+	path = third_party/VisualMem
+	url = https://github.com/viettmab/visualmem
+[submodule "third_party/MemOS"]
+	path = third_party/MemOS
+	url = https://github.com/MemTensor/MemOS
